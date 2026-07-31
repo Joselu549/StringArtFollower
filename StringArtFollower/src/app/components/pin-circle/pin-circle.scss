@@ -17,8 +17,8 @@
 
 .completed {
   fill: none;
-  stroke: oklch(70% 0.05 250);
-  stroke-width: 1.2;
+  stroke: black;
+  opacity: 0.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }

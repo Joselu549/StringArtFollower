@@ -10,11 +10,16 @@ export class PinCircle {
   readonly pins = input.required<number[]>();
   readonly pinCount = input.required<number>();
   readonly currentStep = input.required<number>();
+  readonly thickness = input<number>(10);
   readonly showNumbers = input<boolean>(false);
 
   protected readonly size = 400;
   protected readonly center = this.size / 2;
   protected readonly radius = 185;
+
+  protected readonly completedStrokeWidth = computed(() =>
+    Math.max(0.25, (this.thickness() || 1) / 10),
+  );
 
   protected readonly framePinCount = computed(() =>
     this.pinCount() > 0
@@ -36,15 +41,21 @@ export class PinCircle {
     return step >= 2 ? this.pins()[step - 2] : undefined;
   });
 
-  protected readonly completedPath = computed(() => {
+  protected readonly completedSegments = computed(() => {
     const step = this.currentStep();
     if (step <= 1) {
-      return '';
+      return [];
     }
-    return this.pins()
-      .slice(0, step - 1)
-      .map((pin, index) => this.pointCommand(pin, index === 0 ? 'M' : 'L'))
-      .join(' ');
+    const segments: string[] = [];
+    for (let i = 1; i < step; i++) {
+      segments.push(
+        `${this.pointCommand(this.pins()[i - 1], 'M')} ${this.pointCommand(
+          this.pins()[i],
+          'L',
+        )}`,
+      );
+    }
+    return segments;
   });
 
   protected readonly currentSegment = computed(() => {
@@ -62,11 +73,11 @@ export class PinCircle {
   protected readonly labelRadius = computed(() => this.radius + 9);
 
   protected cosAngle(index: number): number {
-    return this.radius * Math.cos(this.angleFor(index));
+    return Math.cos(this.angleFor(index));
   }
 
   protected sinAngle(index: number): number {
-    return this.radius * Math.sin(this.angleFor(index));
+    return Math.sin(this.angleFor(index));
   }
 
   private angleFor(index: number): number {

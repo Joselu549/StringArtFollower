@@ -5,7 +5,13 @@
   role="img"
 >
   <circle class="rim" [attr.cx]="center" [attr.cy]="center" [attr.r]="radius" />
-  <path class="completed" [attr.d]="completedPath()" />
+  @for (segment of completedSegments(); track $index) {
+    <path
+      class="completed"
+      [style.stroke-width]="completedStrokeWidth()"
+      [attr.d]="segment"
+    />
+  }
   <path class="current" [attr.d]="currentSegment()" />
   @for (index of pinIndexes(); track index) {
     <circle
