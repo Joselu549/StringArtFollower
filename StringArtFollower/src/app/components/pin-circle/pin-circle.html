@@ -1,0 +1,32 @@
+<svg
+  class="pin-circle"
+  [attr.viewBox]="'0 0 ' + size + ' ' + size"
+  [attr.aria-label]="stepLabel()"
+  role="img"
+>
+  <circle class="rim" [attr.cx]="center" [attr.cy]="center" [attr.r]="radius" />
+  <path class="completed" [attr.d]="completedPath()" />
+  <path class="current" [attr.d]="currentSegment()" />
+  @for (index of pinIndexes(); track index) {
+    <circle
+      class="pin"
+      [class.target]="index === targetPinIndex()"
+      [attr.r]="index === targetPinIndex() ? 7 : 4"
+      [attr.cx]="center + radius * cosAngle(index)"
+      [attr.cy]="center + radius * sinAngle(index)"
+    />
+  }
+  @if (showNumbers()) {
+    @for (index of pinIndexes(); track index) {
+      <text
+        class="pin-number"
+        [attr.x]="center + labelRadius() * cosAngle(index)"
+        [attr.y]="center + labelRadius() * sinAngle(index)"
+        text-anchor="middle"
+        dominant-baseline="central"
+      >
+        {{ index }}
+      </text>
+    }
+  }
+</svg>

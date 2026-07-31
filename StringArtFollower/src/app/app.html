@@ -1,0 +1,109 @@
+@if (art(); as art) {
+  <header class="header">
+    <div class="title">
+      <p class="file-name">{{ art.fileName }}</p>
+      <p class="meta">Grosor {{ art.thickness }} · {{ art.threadLength }}</p>
+    </div>
+    <div class="actions">
+      <label class="file-picker">
+        <span class="button button-secondary">Cambiar .txt</span>
+        <input
+          type="file"
+          accept=".txt,text/plain"
+          class="visually-hidden"
+          (change)="onFileSelected($event)"
+        />
+      </label>
+      <button
+        type="button"
+        class="button button-secondary"
+        (click)="showNumbers.set(!showNumbers())"
+      >
+        {{ showNumbers() ? 'Ocultar números' : 'Mostrar números' }}
+      </button>
+      <button type="button" class="button button-primary" (click)="saveStep()">Guardar paso</button>
+    </div>
+  </header>
+
+  <div
+    class="progress"
+    role="progressbar"
+    [attr.aria-valuemin]="1"
+    [attr.aria-valuenow]="currentStep()"
+    [attr.aria-valuemax]="totalSteps()"
+    [attr.aria-label]="'Paso ' + currentStep() + ' de ' + totalSteps()"
+  >
+    <div class="progress-fill" [style.width.%]="progressPercent()"></div>
+  </div>
+  <p class="progress-label">
+    Paso {{ currentStep() }} de {{ totalSteps() }} ({{ progressPercent() }}%)
+  </p>
+
+  <main class="layout">
+    <section class="step-panel" aria-labelledby="step-heading">
+      <h2 id="step-heading" class="visually-hidden">Paso actual</h2>
+      <p class="kicker">PASO</p>
+      <p class="step-number">{{ currentStep() }}</p>
+      <p class="kicker">TIRA AL PIN</p>
+      <p class="pin-number">Pin {{ targetPin() }}</p>
+      @if (fromPin(); as from) {
+        <p class="from-pin">desde Pin {{ from }}</p>
+      } @else {
+        <p class="from-pin">Empieza aquí</p>
+      }
+      <div class="nav">
+        <button
+          type="button"
+          class="nav-button"
+          (click)="previousStep()"
+          [disabled]="!hasPrevious()"
+          aria-label="Paso anterior"
+        >
+          <span aria-hidden="true">‹</span>
+        </button>
+        <button
+          type="button"
+          class="nav-button"
+          (click)="nextStep()"
+          [disabled]="!hasNext()"
+          aria-label="Paso siguiente"
+        >
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="diagram-panel" aria-label="Diagrama de pines">
+      <app-pin-circle
+        [pins]="art.pins"
+        [pinCount]="art.pinCount"
+        [currentStep]="currentStep()"
+        [showNumbers]="showNumbers()"
+      />
+    </section>
+  </main>
+
+  @if (savedMessage()) {
+    <p class="saved" role="status">{{ savedMessage() }}</p>
+  }
+} @else {
+  <div class="welcome">
+    <h1>String Art Follower</h1>
+    <p class="welcome-text">
+      Elige un archivo .txt de instrucciones de la carpeta arts para empezar.
+    </p>
+    <label class="file-picker">
+      <span class="button button-primary button-large">Abrir archivo .txt</span>
+      <input
+        type="file"
+        accept=".txt,text/plain"
+        class="visually-hidden"
+        (change)="onFileSelected($event)"
+      />
+    </label>
+    <p class="hint">
+      Navega con las flechas ← → del teclado. El botón “Guardar paso” descarga el .txt actualizado
+      con la fecha.
+    </p>
+  </div>
+}

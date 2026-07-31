@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pin-circle {
+  width: 100%;
+  height: 100%;
+}
+
+.rim {
+  fill: none;
+  stroke: oklch(85% 0.02 250);
+  stroke-width: 1.5;
+}
+
+.completed {
+  fill: none;
+  stroke: oklch(70% 0.05 250);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.current {
+  fill: none;
+  stroke: oklch(45% 0.19 260);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.pin {
+  fill: oklch(45% 0.02 250);
+  stroke: oklch(98% 0 0);
+  stroke-width: 0.6;
+}
+
+.pin.target {
+  fill: oklch(45% 0.19 260);
+  stroke: none;
+}
+
+.pin-number {
+  font-size: 4px;
+  fill: oklch(55% 0.03 250);
+  user-select: none;
+}
